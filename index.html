@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dunia Ada Baiknya — Kabar baik dari berbagai belahan dunia</title>
-<link rel="stylesheet" href="style.css?v=4">
+<script src="assets/theme.js?v=1"></script>
+<link rel="stylesheet" href="style.css?v=5">
 <link rel="icon" href="assets/logo.svg">
 <script defer src="app.js?v=4"></script>
 </head>
@@ -22,6 +23,10 @@
 <div class="tools">
 <button class="icon" aria-label="Cari kabar" data-open="search"><i data-icon="search"></i></button>
 <button class="icon" aria-label="Kabar tersimpan" data-open="saved"><i data-icon="bookmark"></i></button>
+<button class="icon" type="button" id="theme" aria-label="Mode gelap" aria-pressed="false" hidden>
+  <svg class="i moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg>
+  <svg class="i daylight" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+</button>
 <button class="pill blue" id="shuffle"><i data-icon="shuffle"></i>Kabar Acak</button>
 <button class="icon" id="menu" aria-expanded="false" aria-label="Menu"><i data-icon="menu"></i></button>
 </div>
