@@ -14,6 +14,7 @@ const icons = {
   science:'M8 3h8M10 3v6L3 20q-.5 1 1 1h16q1.5 0 1-1L14 9V3M7 14h10',
   all:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
   youtube:'M12 4Q3 4 2 6T1 12t1 6 10 2 10-2 1-6-1-6-10-2ZM10 9v6l5-3Z',
+  pause:'M8 5v14M16 5v14',
   play:'M7 4v16l13-8Z', clock:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l3 2'
 };
 function icon(name){
@@ -54,6 +55,7 @@ function renderHero(){
     ${meta(s)}
     <div class="actions"><button class="pill read" data-read="${s.id}">Baca Cerita ${icon('arrow')}</button>${saveButton(s.id)}</div>
   </div>`;
+  if(!motion.matches)$('#feature').animate([{opacity:.55,transform:'translateX(12px)'},{opacity:1,transform:'none'}],{duration:360,easing:'ease-out'});
   $('#dots').innerHTML=slides.map((id,i)=>`<button data-dot="${i}" aria-label="Pilihan ${i+1}" aria-pressed="${slide===i}"></button>`).join('');
 }
 function category(t){
@@ -69,11 +71,98 @@ function renderFeed(){
       <h3>${s.title}</h3>${meta(s)}
     </button>${saveButton(s.id)}</article>`).join('');
 }
-const videos=['Anak Camar Ini Disuapi Boneka','Pelangi Kembali ke Hutan','Bhutan Bebas Malaria','Emas Pencak Silat di Uzbekistan','Bintang Pertama di Galaksi Hebe','Bayi Okapi di London Zoo'];
-const youtube=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent('Dunia Ada Baiknya '+q);
-$('#channel').href=youtube('');
-$('#shorts').innerHTML=videos.map((v,i)=>`<a target="_blank" rel="noopener" href="${youtube(v)}" title="Cari di YouTube">
-  <div style="background-position:${i*20}% 0"><span>${icon('play')}</span></div>${v}</a>`).join('');
+const videos=[
+  ['man1_V9ak78','Anak Burung Ini Dibesarkan oleh Boneka!'],
+  ['ifiXN7SE868','Tiga Ular Derik Langka Dilepas ke Habitat Asalnya'],
+  ['i2Pf9w_HgF0','Dua Anak Bongo Lahir Sehari Berselang di Florida'],
+  ['_tHKVKaJXEQ','Uji Fase 3 Terapi Limfoma Tanpa Kemoterapi'],
+  ['raEQIKkPyqk','Nelayan Enam Negara Rancang Perikanan Berkelanjutan'],
+  ['Ofp2cn1tfKo','Jejak Berang-Berang di 93% Lokasi Survei Wales'],
+  ['c9rAnWbUb1g','1.398 Donatur Patungan untuk Tiga Hutan di Lithuania'],
+  ['b4L5TGJXuws','Dua Refugia Baru Lindungi Pantanal'],
+  ['UKonKzJ3gm4','Albatros Wisdom Kembali ke Midway'],
+  ['0j6e40pTV7M','506 Kura-Kura Raksasa Kembali ke Galápagos'],
+  ['3SriLZskGSc','Tara Iti 23 Tahun Jadi Ayah Lagi'],
+  ['_9PA-T7ciwE','Kolam Renang Dihangatkan dengan Panas dari Udara'],
+  ['fHVsptlPuto','Lumba-Lumba Makin Sering Terlihat di Skotlandia'],
+  ['qCKPMQX_9i0','Jembatan Satwa Terbesar di Dunia Dibuka di California'],
+  ['mO3Spjz8Bu4','Singa Laut Hamil Tidur di Kafe Selandia Baru'],
+  ['miCpZonJ58Q','Jumlah Kākā Betina Hampir Menyamai Jantannya'],
+  ['wKdk0shNa7U','Foto Pertama Teleskop Roman'],
+  ['cuWUWw3kGGE','Beruang Kutub Melahirkan Tiga Anak Sekaligus'],
+  ['bEIcs9vl4KQ','Suaka Satwa Australia Bertambah 129 Ribu Hektare'],
+  ['4UeECikcUvI','Katak Langka Kembali ke Lahan Basah'],
+  ['Ixdrr0EL2Mo','Badak Putih Generasi Keenam Lahir di Luar Afrika'],
+  ['rTC1CJmx4rM','Populasi Paus Sei Diperkirakan Naik Tiga Kali Lipat'],
+  ['GhjHRf_001g','Brasil Petakan 262 Ribu Hektare Lahan yang Dipulihkan'],
+  ['NIE9z9qeDcs','Mahasiswa Kanada Buka Ruang Kampus untuk Belajar'],
+  ['aEmo6-8Ao7k','Kawah Sebesar Stadion di Asteroid'],
+  ['tKBHnOw5v-4','Lima Baobab Ditanam Kembali di Afrika Selatan'],
+  ['DdmvgCTQgdQ','Kotak Penyelamat di Dua Pantai Australia'],
+  ['8WhhH925Qag','Perpustakaan yang Rusak karena Gempa Buka Lagi'],
+  ['nabL_pSVzjI','Tujuh Orangutan Kalimantan Kembali ke Hutan'],
+  ['80V8c49RwGE','Dua Anak Harimau Terekam Kamera Hutan Thailand'],
+  ['2qWSjf-JbyU','Bayi Penguin Langka Menetas Berkat Inseminasi Buatan']
+];
+const rail=$('#shorts');
+rail.innerHTML=videos.map(([id,title],i)=>`<button data-video="${i}" aria-label="Putar ${title}">
+  <div><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg"><span>${icon('play')}</span></div>${title}</button>`).join('');
+function playShort(index){
+  const [id,title]=videos[index];
+  modal(`<div class="player">
+    <h2 id="dialogTitle">${title}</h2>
+    <iframe title="${title}" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0"
+      allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <div class="videoTools">
+      <button class="icon" data-video="${(index+videos.length-1)%videos.length}" aria-label="Putar sebelumnya">${icon('left')}</button>
+      <a href="https://www.youtube.com/shorts/${id}" target="_blank" rel="noopener">Buka di YouTube ${icon('out')}</a>
+      <button class="icon" data-video="${(index+1)%videos.length}" aria-label="Putar berikutnya">${icon('right')}</button>
+    </div></div>`);
+}
+function moveShorts(direction){
+  const step=rail.children[1].offsetLeft-rail.children[0].offsetLeft;
+  const end=rail.scrollWidth-rail.clientWidth;
+  let left=(Math.round(rail.scrollLeft/step)+direction)*step;
+  if(direction>0 && rail.scrollLeft>=end-2)left=0;
+  if(direction<0 && rail.scrollLeft<2)left=end;
+  rail.scrollTo({left,behavior:motion.matches?'instant':'smooth'});
+}
+
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+function carousel(area,toggle,label,advance){
+  let paused=motion.matches, visible=false, touching=false, timeout;
+  function schedule(){
+    clearTimeout(timeout);
+    if(paused||!visible||touching||document.hidden||dialog.open)return;
+    timeout=setTimeout(()=>{
+      if(!area.querySelector(':focus-visible') || document.activeElement===toggle)advance();
+      schedule();
+    },7000);
+  }
+  function update(){
+    const action=(paused?'Lanjutkan':'Jeda')+' slide '+label;
+    toggle.title=action;
+    toggle.setAttribute('aria-label',action);
+    toggle.innerHTML=icon(paused?'play':'pause');
+    if(area.id==='hero')$('#feature').setAttribute('aria-live',paused?'polite':'off');
+    schedule();
+  }
+  toggle.onclick=()=>{paused=!paused;update()};
+  motion.addEventListener('change',()=>{paused=motion.matches;update()});
+  new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting;
+    schedule();
+  }).observe(area);
+  area.addEventListener('pointerdown',()=>{touching=true;schedule()});
+  const release=()=>{if(touching){touching=false;schedule()}};
+  window.addEventListener('pointerup',release);
+  window.addEventListener('pointercancel',release);
+  area.addEventListener('click',schedule);
+  area.addEventListener('scroll',schedule,true);
+  document.addEventListener('visibilitychange',schedule);
+  new MutationObserver(schedule).observe(dialog,{attributes:true,attributeFilter:['open']});
+  update();
+}
 const dialog=$('dialog');
 function modal(html){
   $('#body').innerHTML=html;
@@ -93,7 +182,7 @@ function results(list,empty){
 }
 function openPanel(name){
   if(name==='about'){
-    modal(`<div class="info"><img src="assets/logo.svg" width="65" alt=""><h2 id="dialogTitle">Dunia Ada Baiknya</h2><p>Kami mengumpulkan kabar baik dari berbagai belahan dunia. Temukan cerita yang menarik buatmu, lalu baca liputan lengkapnya langsung di media asal.</p><p>Di versi pratinjau ini, cerita diambil dari arsip produksi kami. Gambar berita adalah ilustrasi AI. Kartu video membuka pencarian judul di YouTube.</p></div>`);
+    modal(`<div class="info"><img src="assets/logo.svg" width="65" alt=""><h2 id="dialogTitle">Dunia Ada Baiknya</h2><p>Kami mengumpulkan kabar baik dari berbagai belahan dunia. Temukan cerita yang menarik buatmu, lalu baca liputan lengkapnya langsung di media asal.</p><p>Di versi pratinjau ini, cerita diambil dari arsip produksi kami. Gambar berita adalah ilustrasi AI. Shorts dari channel Dunia Ada Baiknya bisa ditonton langsung di sini.</p></div>`);
     return;
   }
   const search=name==='search';
@@ -134,6 +223,7 @@ document.addEventListener('click',e=>{
     renderHero();
     if(d.dot)$('#dots [aria-pressed=true]').focus({preventScroll:true});
   }
+  if(d.video!==undefined)playShort(+d.video);
   if(d.topic){
     const jump=b.closest('#topics');
     filter=d.topic;
@@ -153,3 +243,11 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menus()});
 renderHero();
 renderFeed();
+dialog.addEventListener('close',()=>{ if(!dialog.open)$('#body').replaceChildren() });
+$('#prevShort').onclick=()=>moveShorts(-1);
+$('#nextShort').onclick=()=>moveShorts(1);
+carousel($('#hero'),$('#heroToggle'),'kabar',()=>{
+  slide=(slide+1)%slides.length;
+  renderHero();
+});
+carousel($('#video'),$('#shortsToggle'),'Shorts',()=>moveShorts(1));

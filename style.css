@@ -78,22 +78,32 @@ h2{font-size:29px;letter-spacing:-1.15px;line-height:1.25;gap:12px;font-weight:8
 :is([data-topic=Inspirasi],[data-label=Inspirasi]){--tone:#f6a306}
 [data-topic][aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white;--tone:white}
 #feed,#shorts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 26px}
-article,.cover,#shorts a div{position:relative}
+article,.cover,#shorts button div{position:relative}
 .card{display:block;width:100%}
 .cover{overflow:hidden;aspect-ratio:1.8;border-radius:18px;background:#e9eff6}
 .card .photo{transition:transform .32s}
 .card:hover .photo{transform:scale(1.045)}
-.card:hover h3,#shorts a:hover,.row:hover{color:var(--blue)}
+.card:hover h3,#shorts button:hover,.row:hover{color:var(--blue)}
 article .save{position:absolute;top:14px;right:14px;background:#fffffff5;width:36px;height:36px;font-size:14px;border:none}
 .tag{gap:6px;margin:15px 0 6px;font-weight:800;font-size:13px}
 h3{font-weight:800;font-size:21px;line-height:1.38;letter-spacing:-.55px;margin-bottom:12px}
 #video{margin:55px 0 64px;padding-top:38px;border-top:1px solid var(--line)}
 .heading a{font-size:14px;gap:7px;font-weight:700}
-#shorts{grid-template-columns:repeat(6,1fr);gap:18px}
-#shorts a{font-weight:700}
-#shorts a div{background:url(assets/shorts.jpg) no-repeat;background-size:600% 200%;aspect-ratio:9/16;border-radius:17px;display:grid;place-items:center;margin-bottom:10px}
-#shorts span{background:#0008;color:white}
-#shorts a:hover span{background:red}
+.pause{stroke-width:4}
+.videoTools{display:flex;align-items:center;gap:8px}
+.videoTools a{margin-right:12px;color:var(--blue);font-weight:700}
+.videoTools .icon{font-size:14px;border:1px solid var(--line)}
+#shorts{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#bccbee transparent;padding:4px 0 15px}
+#shorts button{font-weight:700;flex:0 0 calc((100% - 90px)/6);display:flex;flex-direction:column;scroll-snap-align:start;outline-offset:-2px}
+#shorts button div{background:#132349;width:100%;overflow:hidden;aspect-ratio:9/16;border-radius:17px;display:grid;place-items:center;margin-bottom:10px}
+#shorts img{position:absolute;width:100%;height:100%;object-fit:cover}
+#shorts span{position:relative;background:#0009;color:white}
+#shorts button:hover span{background:red}
+dialog:has(.player){width:min(94%,440px);max-height:96dvh}
+.player h2{font-size:16px;letter-spacing:-.3px;padding:14px 64px 14px 16px;min-height:70px}
+.player iframe{border:0;display:block;background:#000;width:100%;height:min(74dvh,calc(96dvh - 160px),782px)}
+.player .videoTools{justify-content:space-between;padding:10px 14px}
+.player a{margin:0;font-size:14px}
 footer{background:#f4f8ff;padding:34px 0}
 footer .wrap{gap:30px}
 footer small{margin-left:auto;color:#52617b}
@@ -118,7 +128,7 @@ input{width:100%;padding:14px 16px;border:1px solid #99a9bf;font:inherit;border-
 .tools{gap:2px}
 h1{font-size:35px}
 .copy{width:55%}
-#shorts{grid-template-columns:repeat(6,175px);overflow:auto;padding-bottom:12px}
+#shorts button{flex-basis:175px}
 }
 @media(max-width:930px){
 nav{display:none}
@@ -165,6 +175,9 @@ h2{font-size:23px;gap:9px}
 .info{padding:24px}
 .row{font-size:13px}
 .meta{font-size:12px}
-#shorts{grid-template-columns:repeat(6,43vw)}
+#video .heading{flex-wrap:wrap}
+.videoTools{width:100%}
+.videoTools a{margin-right:auto}
+#shorts button{flex-basis:43vw}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dunia Ada Baiknya — Kabar baik dari berbagai belahan dunia</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <link rel="icon" href="assets/logo.svg">
-<script defer src="app.js"></script>
+<script defer src="app.js?v=2"></script>
 </head>
 <body>
 <header id="beranda">
@@ -29,9 +29,10 @@
 </header>
 <main class="wrap">
 <section id="hero" aria-label="Kabar pilihan">
-<div id="feature" aria-live="polite"></div>
+<div id="feature" aria-live="off"></div>
 <div id="dots"></div>
 <div class="arrows">
+<button class="round" id="heroToggle" aria-controls="feature"></button>
 <button class="round" aria-label="Kabar sebelumnya" data-step="-1"><i data-icon="left"></i></button>
 <button class="round" aria-label="Kabar berikutnya" data-step="1"><i data-icon="right"></i></button>
 </div>
@@ -41,8 +42,14 @@
 <div id="feed"></div>
 </section>
 <section id="video">
-<div class="heading"><h2><i data-icon="youtube"></i>Video Kita</h2><a target="_blank" rel="noopener" id="channel">Cari di YouTube <i data-icon="out"></i></a></div>
-<div id="shorts"></div>
+<div class="heading"><h2 id="videoTitle"><i data-icon="youtube"></i>Ilustrasi dari Kita</h2>
+<div class="videoTools">
+<a target="_blank" rel="noopener" href="https://www.youtube.com/@DuniaAdaBaiknya/shorts">YouTube <i data-icon="out"></i></a>
+<button class="icon" id="shortsToggle" aria-controls="shorts"></button>
+<button class="icon" id="prevShort" aria-label="Shorts sebelumnya"><i data-icon="left"></i></button>
+<button class="icon" id="nextShort" aria-label="Shorts berikutnya"><i data-icon="right"></i></button>
+</div></div>
+<div id="shorts" role="region" aria-labelledby="videoTitle" aria-roledescription="karosel"></div>
 </section>
 </main>
 <footer><div class="wrap"><a href="#beranda" class="brand"><img src="assets/logo.svg" width="45" height="45" alt="">Dunia Ada<br>Baiknya</a>
