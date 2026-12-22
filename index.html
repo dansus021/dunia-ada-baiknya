@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dunia Ada Baiknya — Kabar baik dari berbagai belahan dunia</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="assets/logo.svg">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header id="beranda">
+<div class="wrap bar">
+<a href="#beranda" class="brand"><img src="assets/logo.svg" width="53" height="53" alt="">Dunia Ada<br>Baiknya</a>
+<nav id="nav">
+<a class="active" href="#beranda">Beranda</a>
+<button id="categories" aria-expanded="false">Kategori <i data-icon="down"></i></button>
+<div id="topics" hidden></div>
+<a href="#video">Video</a>
+<button data-open="about">Tentang Kami</button>
+</nav>
+<div class="tools">
+<button class="icon" aria-label="Cari kabar" data-open="search"><i data-icon="search"></i></button>
+<button class="icon" aria-label="Kabar tersimpan" data-open="saved"><i data-icon="bookmark"></i></button>
+<button class="pill blue" id="shuffle"><i data-icon="shuffle"></i>Kabar Acak</button>
+<button class="icon" id="menu" aria-expanded="false" aria-label="Menu"><i data-icon="menu"></i></button>
+</div>
+</div>
+</header>
+<main class="wrap">
+<section id="hero" aria-label="Kabar pilihan">
+<div id="feature" aria-live="polite"></div>
+<div id="dots"></div>
+<div class="arrows">
+<button class="round" aria-label="Kabar sebelumnya" data-step="-1"><i data-icon="left"></i></button>
+<button class="round" aria-label="Kabar berikutnya" data-step="1"><i data-icon="right"></i></button>
+</div>
+</section>
+<section id="kabar">
+<div class="heading"><h2><i data-icon="sun"></i>Kabar Terbaru</h2><div id="filters"></div></div>
+<div id="feed"></div>
+</section>
+<section id="video">
+<div class="heading"><h2><i data-icon="youtube"></i>Video Kita</h2><a target="_blank" rel="noopener" id="channel">Cari di YouTube <i data-icon="out"></i></a></div>
+<div id="shorts"></div>
+</section>
+</main>
+<footer><div class="wrap"><a href="#beranda" class="brand"><img src="assets/logo.svg" width="45" height="45" alt="">Dunia Ada<br>Baiknya</a>
+<p>Kabar baik dari berbagai belahan dunia.</p>
+<small>Pratinjau · Berita dari arsip · Ilustrasi AI</small></div></footer>
+<dialog aria-labelledby="dialogTitle">
+<button class="icon close" aria-label="Tutup"><i data-icon="close"></i></button>
+<div id="body"></div>
+</dialog>
+<div role="status" id="toast"></div>
+</body></html>
