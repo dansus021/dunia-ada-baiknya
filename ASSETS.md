@@ -1,6 +1,6 @@
-# Aset prototipe Dunia Ada Baiknya
+# Aset Dunia Ada Baiknya
 
-Logo SVG digambar ulang dari identitas kanal di folder outputs. File assets/shorts.jpg dari outputs/batch-04/Preview.jpg. Ringkasan dan tautan di app.js berasal dari batch-04/riset.md dan batch-03/riset.md. Daftar Shorts di app.js berasal dari https://www.youtube.com/@DuniaAdaBaiknya/shorts dan diperbarui secara manual. Thumbnail dimuat dari YouTube. Pemutar hanya dimuat setelah pengunjung memilih video.
+Logo SVG digambar ulang dari identitas kanal di folder outputs. File assets/shorts.jpg dari outputs/batch-04/Preview.jpg. Ringkasan dan tautan di app.js berasal dari batch-04/riset.md dan batch-03/riset.md. Daftar awal di app.js berasal dari https://www.youtube.com/@DuniaAdaBaiknya/shorts. Sistem menggabungkan arsip ini dengan Shorts baru dari feed resmi YouTube. Thumbnail dimuat dari YouTube. Pemutar hanya dimuat setelah pengunjung memilih video.
 
 Nunito dan Plus Jakarta Sans dari Google Fonts, dengan lisensi OFL di folder assets.
 

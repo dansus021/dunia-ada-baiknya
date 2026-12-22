@@ -32,12 +32,27 @@ const stories=[
   ['Bumi','Hampir 1.400 Donatur Patungan untuk Melindungi Tiga Hutan di Lithuania','TASR',8,'Dalam sebulan, warga dan pelaku usaha mengumpulkan lebih dari 151 ribu euro. Dananya cukup untuk membeli tiga kawasan hutan agar pohonnya bisa terus tumbuh tanpa ditebang.','https://www.teraz.sk/import/aktivisti-v-litve-rozsiruju-lesy-so-st/1013824-clanok.html'],
   ['Kebaikan','Hujan Boneka di Arena Hoki Jadi Hadiah untuk Anak-Anak di Rumah Sakit','South Eastern Health Trust',15,'Suporter Belfast Giants melempar ribuan boneka ke lapangan es. Para pemain kemudian membawanya ke rumah sakit untuk dibagikan kepada anak-anak yang sedang dirawat.','https://setrust.hscni.net/teddy-bear-hugs-and-giant-smiles-light-up-ulster-hospitals-childrens-wards/'],
   ['Satwa','Kenalan dengan Tai, Bayi Okapi Pertama di London Zoo Sejak 2020','London Zoo',17,'Baru beberapa menit lahir, Tai sudah mencoba berdiri dan berjalan. Induknya mengandung selama lebih dari empat belas bulan.','https://www.londonzoo.org/zoo-stories/news/london-zoo-welcomes-endangered-okapi-calf-just-time-christmas']
-].map(([topic,title,source,day,text,url],id)=>({topic,title,source,date:day+' Des 2026',text,url,id}));
+].map(([topic,title,source,day,text,url],id)=>({topic,title,source,date:day+' Des 2026',published:Date.UTC(2026,11,day),text,url,id}));
 
 const slides=[0,4,3,5];
+let limit=6;
+const archiveSize=stories.length;
+let savedUrls=[];
 let slide=0, filter='Semua', lastRandom=0, saved=[], timer;
-try{ saved=JSON.parse(localStorage.getItem('dab-saved')||'[]').filter(i=>stories[i]); }catch{}
+try{
+  savedUrls=JSON.parse(localStorage.getItem('dab-saved')||'[]').map(x=>typeof x==='number'?stories[x]?.url:x).filter(x=>typeof x==='string');
+}catch{}
+function restoreSaved(){
+  saved=savedUrls.map(url=>stories.findIndex(s=>s.url===url)).filter(i=>i>=0);
+}
+restoreSaved();
 function photo(id){
+  if(id>=archiveSize){
+    const topic=stories[id].topic;
+    const motif=topic==='Sains'&&/bintang|galaksi|teleskop/i.test(stories[id].title)?3:null;
+    if(motif)return photo(motif);
+    return `<div class="photo motif" data-label="${topic}" aria-hidden="true">${icon(topics[topic])}</div>`;
+  }
   const x=(id-1)%2*100, y=Math.floor((id-1)/2)*50;
   return `<div class="photo ${id?'sheet':'forest'}" style="--x:${x}%;--y:${y}%" aria-hidden="true"></div>`;
 }
@@ -63,8 +78,10 @@ function category(t){
 }
 function renderFeed(){
   $('#filters').innerHTML=$('#topics').innerHTML=Object.keys(topics).map(category).join('');
-  const list=filter==='Semua'?[1,2,3,6,5,4].map(i=>stories[i]):stories.filter(s=>s.topic===filter);
-  $('#feed').innerHTML=list.map(s=>`<article>
+  const list=stories.filter(s=>filter==='Semua'?s.id!==0:s.topic===filter)
+    .sort((a,b)=>b.published-a.published);
+  $('#more').hidden=list.length<=limit;
+  $('#feed').innerHTML=list.slice(0,limit).map(s=>`<article>
     <button class="card" data-read="${s.id}">
       <div class="cover">${photo(s.id)}</div>
       <span class="tag" data-label="${s.topic}">${icon(topics[s.topic])}${s.topic}</span>
@@ -105,8 +122,11 @@ const videos=[
   ['2qWSjf-JbyU','Bayi Penguin Langka Menetas Berkat Inseminasi Buatan']
 ];
 const rail=$('#shorts');
+function renderVideos(){
 rail.innerHTML=videos.map(([id,title],i)=>`<button data-video="${i}" aria-label="Putar ${title}">
   <div><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg"><span>${icon('play')}</span></div>${title}</button>`).join('');
+}
+renderVideos();
 function playShort(index){
   const [id,title]=videos[index];
   modal(`<div class="player">
@@ -173,7 +193,7 @@ function modal(html){
 function detail(id){
   const s=stories[id];
   modal(`<div class="cover">${photo(id)}</div><div class="info">
-    <small>Ilustrasi AI · ${s.topic}</small>
+    <small>${id>=archiveSize?'Ringkasan AI':'Ilustrasi AI'} · ${s.topic}</small>
     <h2 id="dialogTitle">${s.title}</h2>${meta(s)}<p>${s.text}</p>
     <div class="actions"><a class="blue pill" href="${s.url}" target="_blank" rel="noopener">Baca di sumber asli ${icon('out')}</a>${saveButton(id)}</div></div>`);
 }
@@ -182,7 +202,7 @@ function results(list,empty){
 }
 function openPanel(name){
   if(name==='about'){
-    modal(`<div class="info"><img src="assets/logo.svg" width="65" alt=""><h2 id="dialogTitle">Dunia Ada Baiknya</h2><p>Kami mengumpulkan kabar baik dari berbagai belahan dunia. Temukan cerita yang menarik buatmu, lalu baca liputan lengkapnya langsung di media asal.</p><p>Di versi pratinjau ini, cerita diambil dari arsip produksi kami. Gambar berita adalah ilustrasi AI. Shorts dari channel Dunia Ada Baiknya bisa ditonton langsung di sini.</p></div>`);
+    modal(`<div class="info"><img src="assets/logo.svg" width="65" alt=""><h2 id="dialogTitle">Dunia Ada Baiknya</h2><p>Kami mengumpulkan kabar baik dari berbagai belahan dunia. Temukan cerita yang menarik buatmu, lalu baca liputan lengkapnya langsung di media asal.</p><p>Setiap jam, sistem kami memeriksa umpan berita dan Shorts terbaru. AI membantu memilih dan meringkas kabar. Buka sumber asli untuk memeriksa detailnya. Gambar dan ikon adalah ilustrasi. Shorts dari channel Dunia Ada Baiknya bisa ditonton langsung di sini.</p></div>`);
     return;
   }
   const search=name==='search';
@@ -191,14 +211,15 @@ function openPanel(name){
   if(search){
     const input=$('input');
     input.focus();
-    input.oninput=()=>results(stories.filter(s=>Object.values(s).slice(0,5).join(' ').toLowerCase().includes(input.value.toLowerCase().trim())),'Belum ada kabar yang cocok. Coba kata lain.');
+    input.oninput=()=>results(stories.filter(s=>[s.title,s.text,s.topic,s.source,s.date].join(' ').toLowerCase().includes(input.value.toLowerCase().trim())),'Belum ada kabar yang cocok. Coba kata lain.');
     input.oninput();
   }else results(saved.map(id=>stories[id]),'Belum ada kabar tersimpan. Tekan ikon penanda di foto untuk menyimpan cerita.');
 }
 function toggleSave(id){
   const has=saved.includes(id);
   saved=has?saved.filter(i=>i!==id):[id,...saved];
-  try{ localStorage.setItem('dab-saved',JSON.stringify(saved)); }catch{}
+  savedUrls=has?savedUrls.filter(url=>url!==stories[id].url):[stories[id].url,...savedUrls];
+  try{ localStorage.setItem('dab-saved',JSON.stringify(savedUrls)); }catch{}
   document.querySelectorAll('[data-save="'+id+'"]').forEach(b=>b.setAttribute('aria-pressed',!has));
   $('#toast').textContent=has?'Dihapus dari simpanan':'Kabar tersimpan';
   clearTimeout(timer);
@@ -226,6 +247,7 @@ document.addEventListener('click',e=>{
   if(d.video!==undefined)playShort(+d.video);
   if(d.topic){
     const jump=b.closest('#topics');
+    limit=6;
     filter=d.topic;
     renderFeed();
     if(jump)$('#kabar').scrollIntoView();
@@ -238,7 +260,7 @@ document.addEventListener('click',e=>{
     lastRandom=(lastRandom+1+Math.floor(Math.random()*(stories.length-1)))%stories.length;
     detail(lastRandom);
   }
-  if(b.getAttribute('href')==='#beranda'){filter='Semua';slide=0;renderHero();renderFeed()}
+  if(b.getAttribute('href')==='#beranda'){filter='Semua';limit=6;slide=0;renderHero();renderFeed()}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menus()});
 renderHero();
@@ -251,3 +273,47 @@ carousel($('#hero'),$('#heroToggle'),'kabar',()=>{
   renderHero();
 });
 carousel($('#video'),$('#shortsToggle'),'Shorts',()=>moveShorts(1));
+$('#more').onclick=()=>{limit+=6;renderFeed()};
+function escapeHTML(value){
+  return value.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+}
+const publishers={'www.nasa.gov':'NASA','www.antaranews.com':'ANTARA','www.goodnewsnetwork.org':'Good News Network'};
+const originals=videos.slice();
+const formatDate=new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Jakarta'});
+function applyFeed(data){
+  const valid=[];
+  for(const row of data.news.slice(0,80)){
+    if(!row||!['title','text','url','topic','published'].every(key=>typeof row[key]==='string'))continue;
+    if(!Object.hasOwn(topics,row.topic)||row.topic==='Semua'||!Number.isFinite(Date.parse(row.published)))continue;
+    let url;
+    try{url=new URL(row.url)}catch{continue}
+    if(url.protocol!=='https:'||url.username||url.password||url.port||!Object.hasOwn(publishers,url.hostname))continue;
+    valid.push({title:escapeHTML(row.title),text:escapeHTML(row.text),url:escapeHTML(url.href),
+      source:publishers[url.hostname],published:Date.parse(row.published),date:formatDate.format(new Date(row.published)),topic:row.topic,id:archiveSize+valid.length});
+  }
+  stories.splice(archiveSize,Infinity,...valid);
+  const seen=new Set();
+  const next=[];
+  for(const v of [...data.videos,...originals]){
+    if(!Array.isArray(v)||typeof v[0]!=='string'||!/^[\w-]{11}$/.test(v[0])||typeof v[1]!=='string'||seen.has(v[0]))continue;
+    seen.add(v[0]);
+    next.push([v[0],escapeHTML(v[1])]);
+  }
+  videos.splice(0,Infinity,...next);
+  renderVideos();
+  restoreSaved();
+  renderFeed();
+}
+async function refresh(){
+  const endpoint=location.hostname==='dansus021.github.io'||location.protocol==='file:'?'https://dab-curator.kelompokseni.workers.dev/feed.json':'./feed.json';
+  try{
+    const response=await fetch(endpoint,{cache:'no-cache',signal:AbortSignal.timeout(12000)});
+    if(!response.ok)return;
+    const data=await response.json();
+    if(!Array.isArray(data.news)||!Array.isArray(data.videos))return;
+    if(dialog.open)dialog.addEventListener('close',()=>applyFeed(data),{once:true});
+    else applyFeed(data);
+  }catch{ /* Keep the current stories and the original Shorts if offline. */ }
+}
+refresh();
+setInterval(()=>{if(!document.hidden&&!dialog.open)refresh()},3600000);

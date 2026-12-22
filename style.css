@@ -183,3 +183,14 @@ h2{font-size:23px;gap:9px}
 #shorts button{flex-basis:43vw}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+#more{margin:32px auto 0;border:1px solid var(--line);color:var(--blue)}
+#more:hover{background:#eff5ff}
+#more[hidden]{display:none}
+.motif{display:grid;place-items:center;isolation:isolate;background:color-mix(in srgb,var(--tone) 60%,#133256);overflow:hidden}
+.motif:before,.motif:after{content:"";position:absolute;inset:-30% 45% -80% -25%;border:1px solid #ffffff50;border-radius:50%;box-shadow:0 0 0 18px #ffffff10,0 0 0 36px #ffffff10,0 0 0 54px #ffffff10;z-index:-1}
+.motif:after{inset:-90% -18% 25% 70%}
+.motif svg{color:#fff6cf;width:38%;height:44%;stroke-width:1.25;filter:drop-shadow(0 6px 0 #13234933)}
+.motif .star{fill:#ffcf3c}
+.motif .heart{fill:#fa6376}
+.motif .leaf{fill:#36c793}
+.motif .paw{fill:#fba05b}
