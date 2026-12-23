@@ -12,7 +12,13 @@ http.createServer((req,res)=>{
   if(file==='/feed.json')res.setHeader('Access-Control-Allow-Origin','https://dansus021.github.io');
   const headers={'Content-Type':type,'Cache-Control':file.startsWith('/assets/')?'public, max-age=86400':'no-cache',
     'X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin',
-    'Content-Security-Policy':"default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' https://i.ytimg.com; frame-src https://www.youtube-nocookie.com"};
+    'Content-Security-Policy':[
+      "default-src 'self'", "base-uri 'none'", "object-src 'none'", "frame-ancestors 'none'",
+      "script-src 'self' https://www.googletagmanager.com/gtm.js", "script-src-attr 'none'",
+      "style-src 'self'", "img-src 'self' https://i.ytimg.com",
+      "connect-src 'self' https://www.google-analytics.com/g/collect",
+      "frame-src https://www.youtube-nocookie.com", "form-action 'none'"
+    ].join('; ')};
   const stream=fs.createReadStream('site'+file);
   stream.on('error',()=>res.headersSent?res.destroy():res.writeHead(404).end());
   stream.once('open',()=>{res.writeHead(200,headers);stream.pipe(res)});

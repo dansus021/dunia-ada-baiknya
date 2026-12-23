@@ -2,12 +2,13 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
+<script defer src="assets/consent.js?v=2"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dunia Ada Baiknya — Kabar baik dari berbagai belahan dunia</title>
 <script src="assets/theme.js?v=1"></script>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <link rel="icon" href="assets/logo.svg">
-<script defer src="app.js?v=4"></script>
+<script defer src="app.js?v=5"></script>
 </head>
 <body>
 <header id="beranda">
@@ -61,6 +62,18 @@
 <footer><div class="wrap"><a href="#beranda" class="brand"><img src="assets/logo.svg" width="45" height="45" alt="">Dunia Ada<br>Baiknya</a>
 <p>Kabar baik dari berbagai belahan dunia.</p>
 <small>Kurasi dan ringkasan dibantu AI</small></div>
+<section class="wrap privacy" aria-labelledby="privacy-title" hidden>
+  <div>
+    <h2 id="privacy-title">Pilihan analitik</h2>
+    <p id="privacy-info">Dengan izin Anda, Google Analytics memakai cookie untuk mengukur kunjungan dan cara pembaca menggunakan DAB. Google menerima data perangkat, halaman yang dibuka, seberapa jauh Anda menggulir, serta klik dan alamat tautan keluar. Kami tidak memakai data ini untuk iklan.</p>
+    <p>Anda tetap bisa membaca jika menolak. Pilihan disimpan selama 90 hari di peramban ini untuk alamat situs ini. Anda bisa mengubah atau menarik izin di sini kapan saja.</p>
+    <p id="privacy-state" role="status"></p>
+  </div>
+  <div class="privacy-actions" role="group" aria-labelledby="privacy-title" aria-describedby="privacy-info">
+    <button class="pill" type="button" id="deny-analytics">Tolak</button>
+    <button class="pill" type="button" id="allow-analytics">Izinkan analitik</button>
+  </div>
+</section>
 <div class="credits wrap">
 <span>Made with ❤️ love, ☕ coffee and 🤖 AI.</span>
 <span>Powered by <strong>Mega-Project Indonesia</strong></span>

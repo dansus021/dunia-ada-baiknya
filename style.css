@@ -217,3 +217,16 @@ input::placeholder{color:var(--muted);opacity:1}
 .motif .heart{fill:#fa6376}
 .motif .leaf{fill:#36c793}
 .motif .paw{fill:#fba05b}
+.sheet{--x:0%;--y:0%}
+.sheet:is([data-cell="2"],[data-cell="4"],[data-cell="6"]){--x:100%}
+.sheet:is([data-cell="3"],[data-cell="4"]){--y:50%}
+.sheet:is([data-cell="5"],[data-cell="6"]){--y:100%}
+.privacy[hidden],.privacy .pill[hidden]{display:none}
+.privacy{justify-content:space-between;border-top:1px solid var(--line);margin-top:24px;padding-top:22px}
+.privacy h2{font-size:18px;letter-spacing:-.3px}
+.privacy p{font-size:14px;max-width:78ch;line-height:1.6;margin-top:7px}
+#privacy-state{color:var(--muted);font-weight:700}
+.privacy-actions{display:flex;flex-wrap:wrap;gap:10px;flex-shrink:0}
+.privacy-actions .pill{border:1px solid var(--field);color:var(--ink);background:var(--surface);padding:0 16px}
+.privacy-actions .pill:hover{background:var(--hover)}
+@media(max-width:930px){footer .privacy{align-items:flex-start}}

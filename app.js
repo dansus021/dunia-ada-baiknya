@@ -53,8 +53,7 @@ function photo(id){
     if(motif)return photo(motif);
     return `<div class="photo motif" data-label="${topic}" aria-hidden="true">${icon(topics[topic])}</div>`;
   }
-  const x=(id-1)%2*100, y=Math.floor((id-1)/2)*50;
-  return `<div class="photo ${id?'sheet':'forest'}" style="--x:${x}%;--y:${y}%" aria-hidden="true"></div>`;
+  return `<div class="photo ${id?'sheet':'forest'}" data-cell="${id}" aria-hidden="true"></div>`;
 }
 function saveButton(id){
   return `<button class="round save" data-save="${id}" aria-label="Simpan kabar" aria-pressed="${saved.includes(id)}">${icon('bookmark')}</button>`;
