@@ -86,7 +86,7 @@
     allow.hidden = permitted;
     status.textContent = permitted
       ? (cleanContext() ? 'Izin analitik diberikan.' : 'Izin tersimpan. Analitik tidak dimuat pada alamat atau rujukan ini.')
-      : (saved ? 'Analitik ditolak.' : 'Analitik nonaktif sampai Anda mengizinkan.');
+      : (saved ? 'Analitik ditolak.' : '');
     if (saved) timer = setTimeout(sync, Math.min(86400000, saved.until - Date.now()));
     if (permitted && started && !cleanContext()) stop();
     else if (permitted) enable();
@@ -103,7 +103,7 @@
       return;
     }
     sync();
-    if (value === 'yes') deny.focus({preventScroll:true});
+    if (window.Swal?.getPopup()?.contains(status)) Swal.close();
   }
   document.addEventListener('DOMContentLoaded', () => {
     status = document.getElementById('privacy-state');
@@ -112,7 +112,29 @@
     if (!status || !allow || !deny || !hosts.includes(location.origin)) return;
     deny.addEventListener('click', () => choose('no'));
     allow.addEventListener('click', () => choose('yes'));
-    document.querySelector('.privacy').hidden = false;
+    const panel = document.querySelector('.privacy');
+    const opener = document.getElementById('privacy-open');
+    function showOptions() {
+      if (!window.Swal) {
+        panel.hidden = !panel.hidden;
+        if (!panel.hidden) deny.focus();
+        return;
+      }
+      if (Swal.isVisible()) return;
+      panel.querySelector('details').open = false;
+      panel.hidden = false;
+      Swal.fire({
+        titleText: 'Pilihan analitik',
+        html: panel,
+        customClass: {popup: 'privacy-popup'},
+        showConfirmButton: false, showCloseButton: true,
+        closeButtonAriaLabel: 'Tutup tanpa mengubah pilihan',
+        focusConfirm: false, heightAuto: false,
+        animation: !matchMedia('(prefers-reduced-motion: reduce)').matches
+      });
+    }
+    opener.hidden = false;
+    opener.addEventListener('click', showOptions);
     window.addEventListener('click', guardLink, true);
     window.addEventListener('auxclick', guardLink, true);
     window.addEventListener('hashchange', sync);
@@ -120,5 +142,6 @@
     window.addEventListener('pageshow', e => { if (e.persisted) sync(); });
     document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
     sync();
+    if (!read() && window.Swal) showOptions();
   });
 })();

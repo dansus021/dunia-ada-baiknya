@@ -221,12 +221,27 @@ input::placeholder{color:var(--muted);opacity:1}
 .sheet:is([data-cell="2"],[data-cell="4"],[data-cell="6"]){--x:100%}
 .sheet:is([data-cell="3"],[data-cell="4"]){--y:50%}
 .sheet:is([data-cell="5"],[data-cell="6"]){--y:100%}
-.privacy[hidden],.privacy .pill[hidden]{display:none}
-.privacy{justify-content:space-between;border-top:1px solid var(--line);margin-top:24px;padding-top:22px}
-.privacy h2{font-size:18px;letter-spacing:-.3px}
-.privacy p{font-size:14px;max-width:78ch;line-height:1.6;margin-top:7px}
-#privacy-state{color:var(--muted);font-weight:700}
-.privacy-actions{display:flex;flex-wrap:wrap;gap:10px;flex-shrink:0}
-.privacy-actions .pill{border:1px solid var(--field);color:var(--ink);background:var(--surface);padding:0 16px}
+#privacy-open{margin:0 12px;color:var(--brand);font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:36px}
+.privacy[hidden],.privacy .pill[hidden],#privacy-open[hidden]{display:none}
+body>.privacy{max-width:420px;margin:0 auto;padding:20px}
+div.swal2-container .privacy-popup{width:min(420px,100%);padding:23px;border-radius:22px;background:var(--surface);color:var(--ink);box-shadow:0 14px 60px #091e4133;font:inherit}
+.privacy-popup .swal2-title{display:flex!important;align-items:center;gap:10px;text-align:left;padding:0 36px 0 0;font-size:20px;letter-spacing:-.5px;font-weight:800;color:inherit}
+.privacy-popup .swal2-title:before{content:"";width:34px;height:34px;background:url(assets/logo.svg) center/contain no-repeat;flex:none}
+.privacy-popup .swal2-close{position:absolute;top:0;right:0;margin:16px 14px 0 0;width:42px;height:42px;border-radius:50%;color:var(--muted);font-size:26px}
+.privacy-popup .swal2-close:hover{background:var(--hover);color:var(--ink)}
+.privacy-popup .swal2-html-container{margin:0;padding:0;text-align:left;color:inherit;font-size:14px;line-height:1.55;overflow:visible}
+.privacy p{margin:10px 0 0}
+.privacy summary{cursor:pointer;color:var(--brand);font-weight:700;margin-top:9px;padding:4px 0}
+#privacy-state:empty{display:none}
+.privacy details,#privacy-state{font-size:13px;color:var(--muted)}
+#privacy-state{font-weight:700}
+.privacy-actions{display:flex;gap:10px;margin-top:17px}
+.privacy-actions .pill{justify-content:center;flex:1;min-height:44px;border:1px solid var(--field);color:var(--ink);background:var(--surface);padding:0 8px;font-size:14px}
 .privacy-actions .pill:hover{background:var(--hover)}
-@media(max-width:930px){footer .privacy{align-items:flex-start}}
+#allow-analytics{background:var(--blue);color:var(--on-accent);border-color:transparent}
+#allow-analytics:hover{background:var(--accent-hover)}
+@media(max-width:480px){
+  div.swal2-container .privacy-popup{padding:18px}
+  .privacy-popup .swal2-close{margin:12px 8px 0 0}
+  .privacy-popup .swal2-title{font-size:18px}
+}
