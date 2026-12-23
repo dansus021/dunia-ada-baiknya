@@ -5,8 +5,9 @@ const {extname}=require('node:path');
 http.createServer((req,res)=>{
   const path=req.url.split('?')[0];
   const file=path==='/'?'/index.html':path;
-  const allowed=/^\/(?:index\.html|app\.js|style\.css|feed\.json|assets\/[\w-]+\.[a-z0-9]+)$/.test(file);
-  const type=types[extname(file)];
+  const crawlerFile=path==='/sitemap.xml'||path==='/robots.txt';
+  const allowed=crawlerFile||/^\/(?:index\.html|app\.js|style\.css|feed\.json|assets\/[\w-]+\.[a-z0-9]+)$/.test(file);
+  const type=path==='/sitemap.xml'?'application/xml; charset=utf-8':types[extname(file)];
   if(!allowed||!type||!['HEAD','GET'].includes(req.method))return res.writeHead(404).end();
   if(file==='/feed.json')res.setHeader('Access-Control-Allow-Origin','https://dansus021.github.io');
   const headers={'Content-Type':type,'Cache-Control':file.startsWith('/assets/')?'public, max-age=86400':'no-cache',
